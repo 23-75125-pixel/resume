@@ -210,7 +210,7 @@ links:[["GitHub","github.com/juandelacruz","https://github.com/"],["LinkedIn","l
 const P={user:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8",edu:"M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5",sk:"M13 2 3 14h9l-1 8 10-12h-9l1-8z",aw:"M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 22l5-3 5 3-1.2-8.1",pr:"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",ml:"M3 5h18v14H3zM3 7l9 6 9-6",sun:"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8",moon:"M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z",ph:"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",lk:"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const V=[["overview","Overview","user","Who I am and what I’m looking for"],["education","Education","edu","My learning path, elementary to college"],["skills","Skills","sk","What I can build with"],["certifications","Certifications","aw","Certificates I’ve earned"],["projects","Projects","pr","Systems and websites I’ve made"],["contact","Contact","ml","References and ways to reach me"]];
+const V=[["overview","Overview","user","Who I am and what I’m looking for"],["education","Education","edu","My learning path, elementary to college"],["skills","Skills","sk","What I can build with"],["certifications","Certifications","aw","Certificates I’ve earned"],["projects","Projects","pr","Systems and websites I’ve made"]];
 const store=(k,v)=>{try{v===undefined?0:localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
 const init=D.name.split(" ").map(w=>w[0]).slice(0,2).join("");
 const avatar="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#dbe5ff"/><circle cx="50" cy="38" r="17" fill="#2563eb"/><path d="M16 100c2-24 16-34 34-34s32 10 34 34z" fill="#2563eb"/></svg>`);
@@ -254,17 +254,16 @@ networking:["Networking",S(`<g stroke="#3b82f6" stroke-width="2.500" fill="none"
 
 const cats=Object.keys(D.skills),tags=["All",...new Set(D.projects.map(p=>p[2]))];
 const R={
-overview:`<div class="card hero"><button class="ava" id="ava" aria-label="Change profile photo"><img id="avi" src="${EI[3]}" alt="Profile photo of ${D.name}"><span>Change photo</span></button><div><div class="tag">${D.status}</div><h2>${D.name}</h2><p class="role">${D.role}</p><div class="acts"><a class="btn p" href="#contact">Contact me</a><a class="btn" href="#projects">View projects</a></div></div></div><input type="file" id="file" accept="image/*" hidden>
+overview:`<div class="card hero"><button class="ava" id="ava" aria-label="Change profile photo"><img id="avi" src="${EI[3]}" alt="Profile photo of ${D.name}"><span>Change photo</span></button><div><div class="tag">${D.status}</div><h2>${D.name}</h2><p class="role">${D.role}</p><div class="acts"><a class="btn p" href="#projects">View projects</a></div></div></div><input type="file" id="file" accept="image/*" hidden>
 <div class="grid gs mb">${D.stats.map(s=>`<div class="card stat"><b data-n="${s[0]}">0</b><span>${s[1]}</span></div>`).join("")}</div>
 <div class="grid g2">${card("Personal information",`<dl class="info">${D.info.map(i=>`<div><dt>${i[0]}</dt><dd>${i[1]}</dd></div>`).join("")}</dl>`)}${card("Career objective",`<p class="obj">${D.objective}</p>`)}</div>`,
 education:`<div class="tl">${D.edu.map((e,i)=>`<div class="card ed"><img src="${EI[i]||tp(i)}" alt="Template photo – ${e[0]}"><div><span class="lv">${e[0]} · ${e[2]}</span><h3>${e[1]}</h3><p>${e[3]}</p></div></div>`).join("")}</div>`,
 skills:`<div class="chips" id="sc">${["All",...cats].map((c,i)=>`<button class="chip ${i?"":"on"}" data-c="${c}">${c}</button>`).join("")}</div><div class="logos">${cats.map(c=>D.skills[c].map(k=>`<div class="lg" tabindex="0" role="img" data-c="${c}" data-name="${L[k][0]}" aria-label="${L[k][0]}">${L[k][1]}</div>`).join("")).join("")}</div>`,
 certifications:`<div class="grid g3">${Array.from({length:D.certs},(_,i)=>`<button class="card cim" data-i="${i}" aria-label="View ${CN[i]||"certificate "+(i+1)}"><img src="${cp(i)}" alt="${CN[i]||"Certificate template "+(i+1)}"></button>`).join("")}</div>`,
 projects:`<div class="chips" id="pc" style="${tags.length>2?"":"display:none"}">${tags.map((t,i)=>`<button class="chip ${i?"":"on"}" data-t="${t}">${t}</button>`).join("")}</div><div class="grid g3">${D.projects.map(p=>`<a class="card proj" data-t="${p[2]}" href="${p[4]}" target="_blank" rel="noopener" aria-label="Open ${p[0]}"><div class="th" style="background:linear-gradient(135deg,${p[5]}33,${p[5]}99)">${p[6]?`<img src="${p[6]}" alt="Screenshot of ${p[0]}">`:`<div class="win"><div class="d"><u></u><u></u><u></u></div><div class="ln" style="width:60%;background:${p[5]}"></div><div class="ln" style="width:85%"></div><div class="bl"><u style="background:${p[5]}55"></u><u style="background:${p[5]}33"></u><u style="background:${p[5]}22"></u></div></div>`}<span class="go">Visit site</span></div><div class="pb"><h3>${p[0]}</h3><p>${p[1]}</p><div class="stack">${p[3].map(s=>`<span>${s}</span>`).join("")}</div></div></a>`).join("")}</div>`,
-contact:`<div class="grid g2"><div>${card("Get in touch",`<button class="cl" data-copy="${D.email}">${ic("ml")}<span><small>Email (tap to copy)</small>${D.email}</span></button><button class="cl" data-copy="${D.phone}">${ic("ph")}<span><small>Phone (tap to copy)</small>${D.phone}</span></button>${D.links.map(l=>`<a class="cl" href="${l[2]}" target="_blank" rel="noopener">${ic("lk")}<span><small>${l[0]}</small>${l[1]}</span></a>`).join("")}`,"mb")}${card("References",D.refs.map(r=>`<div class="ref" style="margin-bottom:16px"><div class="lt">${r[0].replace(/^(Mr|Mrs|Ms|Dr|Prof|Engr)\.?\s+/,"")[0]}</div><div><h3>${r[0]}</h3>${r[1]?`<p>${r[1]}</p>`:""}${r[2]?`<p>${r[2]}</p>`:""}</div></div>`).join(""))}</div>
-${card("Send a message",`<form id="f" novalidate><label class="fld">Your name<input name="n" required></label><label class="fld">Your email<input name="e" type="email" required></label><label class="fld">Message<textarea name="m" rows="5" required></textarea></label><button class="btn p" type="submit">Send message</button></form>`)}</div>`};
+};
 $("#views").innerHTML=V.map(v=>`<section class="view" id="v-${v[0]}">${R[v[0]]}</section>`).join("");
-$("#nav").innerHTML=V.filter(v=>v[0]!=="contact").map(v=>`<a href="#${v[0]}" data-v="${v[0]}">${ic(v[2])}<span class="lbl">${v[1]}</span></a>`).join("");
+$("#nav").innerHTML=V.map(v=>`<a href="#${v[0]}" data-v="${v[0]}">${ic(v[2])}<span class="lbl">${v[1]}</span></a>`).join("");
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2200)};
 /* router */
 function go(){
@@ -290,10 +289,6 @@ $("#lb").onclick=()=>$("#lb").classList.remove("on");
 addEventListener("keydown",e=>e.key==="Escape"&&$("#lb").classList.remove("on"));
 /* copy */
 $$("[data-copy]").forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast("Copied to clipboard"),()=>toast(b.dataset.copy))});
-/* form */
-$("#f").onsubmit=e=>{e.preventDefault();const f=e.target;let ok=true;[...f.elements].forEach(x=>{if(!x.name)return;const bad=!x.value.trim()||(x.type==="email"&&!/^\S+@\S+\.\S+$/.test(x.value));x.parentElement.classList.toggle("bad",bad);if(bad)ok=false});
-  if(!ok)return toast("Please complete all fields correctly");
-  location.href=`mailto:${D.email}?subject=${encodeURIComponent("Message from "+f.n.value)}&body=${encodeURIComponent(f.m.value+"\n\n"+f.n.value+" ("+f.e.value+")")}`;toast("Opening your email app");f.reset()};
 /* sidebar, theme, cv */
 const app=$("#app");if(store("sb")==="1")app.classList.add("mini");
 $("#col").onclick=()=>{app.classList.toggle("mini");store("sb",app.classList.contains("mini")?"1":"0")};
