@@ -7,11 +7,11 @@ A dependency-light, static personal portfolio served from Vercel. It uses semant
 - Overview, About, Education, Skills, Certifications, Projects, and Contact views share one responsive layout.
 - The sidebar becomes a horizontally scrollable bottom navigation on small screens; URL fragments keep navigation shareable and browser history functional.
 - Skill and project filters, theme preference, certificate preview, phone copy feedback, and a generated CV are implemented in `app.js`.
-- The current content is positioned for the QA OJT opening at InspiringPG Inc.; functional testing, test-case writing, defect reporting, and regression checks are identified as learning focus, not claimed work experience.
-- The contact section includes the application email address and subject format supplied in the hiring post, plus the existing phone contact.
+- The current content is positioned for the QA OJT opening at InspiringPG Inc. The visible technical stack is limited to networking, MySQL/SQL, Python, and Git; testing workflow and tools in the learning-focus section are not claimed work experience.
+- The application link opens a prefilled email draft (recipient, subject, and body) using the hiring post's instructions. The applicant must attach the CV PDF and press Send in their mail app; browsers do not let a portfolio attach or send email automatically.
 - Portfolio content and verified assets are data-driven in `app.js`. Update the profile, education, skills, project, and certificate data there. Only add verified contact or profile URLs.
 
-The portfolio intentionally does not display fabricated QA experience, testing-tool experience, testimonials, or proficiency ratings. Education uses a text timeline rather than stock imagery. Add tools such as Postman, Selenium, Playwright, or Jira only after confirming actual use.
+The portfolio intentionally does not display fabricated QA experience, testing-tool experience, testimonials, or proficiency ratings. Postman, cURL, and Jira are described as tools to learn for the role, not current experience. Education uses a text timeline rather than stock imagery.
 
 ## Local review
 

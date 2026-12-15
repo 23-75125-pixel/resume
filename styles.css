@@ -228,4 +228,5 @@ body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;lin
 .soft-skills ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;margin-top:0}
 .stack-heading{margin:0 0 18px;padding-top:4px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .contact-method.apply-email strong{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;overflow-wrap:anywhere}
+.email-note{max-width:48ch;margin-top:14px;color:var(--muted);font-size:13px;line-height:1.65}
 @media(max-width:520px){.qa-focus ul{grid-template-columns:1fr;gap:0}}
