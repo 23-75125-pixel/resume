@@ -19,4 +19,4 @@ Open `index.html` directly or serve this directory with any static file server. 
 
 ## SEO and deployment
 
-Canonical, Open Graph, Twitter card metadata, `robots.txt`, and `sitemap.xml` point to `https://jpguevarra.vercel.app/`. The repository root is the static site root on Vercel.
+Canonical, Open Graph, Twitter card metadata, `robots.txt`, and `sitemap.xml` point to `https://jp-cv.vercel.app/`. The repository root is the static site root on Vercel.

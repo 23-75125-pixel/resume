@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jpguevarra.vercel.app/sitemap.xml
+Sitemap: https://jp-cv.vercel.app/sitemap.xml
