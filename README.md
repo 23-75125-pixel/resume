@@ -7,9 +7,11 @@ A dependency-light, static personal portfolio served from Vercel. It uses semant
 - Overview, About, Education, Skills, Certifications, Projects, and Contact views share one responsive layout.
 - The sidebar becomes a horizontally scrollable bottom navigation on small screens; URL fragments keep navigation shareable and browser history functional.
 - Skill and project filters, theme preference, certificate preview, phone copy feedback, and a generated CV are implemented in `app.js`.
+- The current content is positioned for the QA OJT opening at InspiringPG Inc.; functional testing, test-case writing, defect reporting, and regression checks are identified as learning focus, not claimed work experience.
+- The contact section includes the application email address and subject format supplied in the hiring post, plus the existing phone contact.
 - Portfolio content and verified assets are data-driven in `app.js`. Update the profile, education, skills, project, and certificate data there. Only add verified contact or profile URLs.
 
-The portfolio intentionally does not display fabricated experience, testimonials, proficiency ratings, or contact details. Education uses a text timeline rather than stock imagery. The phone number is the only published direct contact channel currently present in the source.
+The portfolio intentionally does not display fabricated QA experience, testing-tool experience, testimonials, or proficiency ratings. Education uses a text timeline rather than stock imagery. Add tools such as Postman, Selenium, Playwright, or Jira only after confirming actual use.
 
 ## Local review
 
